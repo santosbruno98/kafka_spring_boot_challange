@@ -1,0 +1,8 @@
+plugins {
+	id 'java-library'
+}
+
+dependencies {
+	api 'org.springframework.kafka:spring-kafka'
+	implementation 'org.slf4j:slf4j-api'
+}
