@@ -62,11 +62,11 @@ class CalculatorControllerTest {
     }
 
     @Test
-    void correlationId_fromHeader_isPassedToService() throws Exception {
+    void calculationId_fromHeader_isPassedToService() throws Exception {
         when(calculatorService.calculate(any(), any(), any(), eq("test-id")))
             .thenReturn(new CalculationResponse("test-id", new BigDecimal("15"), null));
 
-        mockMvc.perform(get("/sum?a=10&b=5").header("X-Correlation-ID", "test-id"))
+        mockMvc.perform(get("/sum?a=10&b=5").header("X-Calculation-ID", "test-id"))
             .andExpect(status().isOk());
 
         verify(calculatorService).calculate(any(), any(), any(), eq("test-id"));
