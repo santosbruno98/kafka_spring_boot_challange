@@ -39,7 +39,7 @@ docker compose down
 ## Running Tests
 
 ```bash
-./gradlew test
+docker run --rm  -v "$(pwd):/app" -w /app gradle:8.7-jdk21 ./gradlew test --no-daemon
 ```
 
 ---
